@@ -1,0 +1,18 @@
+@import '@mantine/core/styles.css';
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0D0D0D;
+  color: #CCCCCC;
+  font-family: var(--font-body), Inter, sans-serif;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
