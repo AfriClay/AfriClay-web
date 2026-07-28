@@ -39,7 +39,7 @@ export function HeroSection() {
     <Box
       id="hero"
       component="section"
-      bg="#0D0D0D"
+      bg="var(--bg-page)"
       style={{
         minHeight: '100vh',
         paddingTop: 100,
@@ -68,7 +68,7 @@ export function HeroSection() {
 
                 <Title
                   order={1}
-                  c="white"
+                  c="var(--text-primary)"
                   style={{
                     fontFamily: 'var(--font-display), Space Grotesk, sans-serif',
                     fontSize: 'clamp(2.5rem, 5.5vw, 4.25rem)',
@@ -77,10 +77,10 @@ export function HeroSection() {
                   }}
                 >
                   Authentic African Products.{' '}
-                  <span style={{ color: '#E87722', display: 'block' }}>Delivered</span> to Your Door.
+                  <span style={{ color: '#C65D3A', display: 'block' }}>Delivered</span> to Your Door.
                 </Title>
 
-                <Text size="xl" c="#CCCCCC" style={{ maxWidth: 540, lineHeight: 1.6 }}>
+                <Text size="xl" c="var(--text-secondary)" style={{ maxWidth: 540, lineHeight: 1.6 }}>
                   Shop the best of Africa — from verified sellers across the continent. Agriculture, crafts,
                   fashion, beauty, and more, shipped straight to you.
                 </Text>
@@ -116,7 +116,7 @@ export function HeroSection() {
                 <Box pt="xs">
                   <Anchor
                     href="#sellers"
-                    c="#E87722"
+                    c="#C65D3A"
                     fw={600}
                     style={{ fontSize: '15px', textDecoration: 'none' }}
                   >
@@ -130,11 +130,11 @@ export function HeroSection() {
           {/* Right Column: Phone Mockup Frame */}
           <Grid.Col span={{ base: 12, md: 5 }}>
             <Box
-              bg="#1A1A1A"
+              bg="var(--bg-card)"
               style={{
                 borderRadius: 28,
                 minHeight: 480,
-                border: '1px solid #333',
+                border: '1px solid var(--border-color)',
                 position: 'relative',
                 overflow: 'hidden',
                 boxShadow: '0 20px 40px rgba(0,0,0,0.6)',
@@ -150,8 +150,8 @@ export function HeroSection() {
                 h="100%"
                 style={{
                   borderRadius: 20,
-                  backgroundColor: '#0D0D0D',
-                  border: '8px solid #222',
+                  backgroundColor: 'var(--bg-page)',
+                  border: '8px solid var(--border-color)',
                   minHeight: 440,
                   display: 'flex',
                   flexDirection: 'column',
@@ -159,27 +159,27 @@ export function HeroSection() {
                   justifyContent: 'space-between',
                 }}
               >
-                <Group justify="space-between" align="center" pb="xs" style={{ borderBottom: '1px solid #222' }}>
-                  <Text size="xs" fw={700} c="#E87722">Africlay App</Text>
+                <Group justify="space-between" align="center" pb="xs" style={{ borderBottom: '1px solid var(--border-color)' }}>
+                  <Text size="xs" fw={700} c="#C65D3A">AfriClay Market App</Text>
                   <Badge size="xs" color="africlayForest">Live</Badge>
                 </Group>
 
                 <Stack gap="xs" my="auto" align="center">
-                  <Center bg="#1A1A1A" p="xl" style={{ borderRadius: 16, width: '100%' }}>
+                  <Center bg="var(--bg-card)" p="xl" style={{ borderRadius: 16, width: '100%' }}>
                     <Stack gap="4" align="center">
-                      <Text size="xs" c="#E87722" fw={700}>VERIFIED AFRICAN SELLER</Text>
-                      <Text size="sm" fw={700} c="white">Zuri Crafts & Textiles</Text>
-                      <Text size="xs" c="#888">Nairobi, Kenya • 4.9 ★</Text>
+                      <Text size="xs" c="#C65D3A" fw={700}>VERIFIED AFRICAN SELLER</Text>
+                      <Text size="sm" fw={700} c="var(--text-primary)">Zuri Crafts & Textiles</Text>
+                      <Text size="xs" c="#888">Nairobi, Kenya • 4.9 <span style={{ color: '#D4A017' }}>★</span></Text>
                     </Stack>
                   </Center>
                   <Text size="xs" c="#888" ta="center">
-                    {/* Phone mockup: Africlay app home screen on a dark phone frame */}
+                    {/* Phone mockup: AfriClay Market app home screen on a dark phone frame */}
                   </Text>
                 </Stack>
 
-                <Group justify="space-between" pt="xs" style={{ borderTop: '1px solid #222' }}>
+                <Group justify="space-between" pt="xs" style={{ borderTop: '1px solid var(--border-color)' }}>
                   <Text size="xs" c="#888">M-Pesa / Card / Bank</Text>
-                  <Text size="xs" c="#2D7A2D" fw={700}>Express Delivery</Text>
+                  <Text size="xs" c="#1F6F43" fw={700}>Express Delivery</Text>
                 </Group>
               </Box>
             </Box>

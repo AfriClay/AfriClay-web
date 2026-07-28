@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   Box,
   Container,
@@ -12,6 +13,9 @@ import {
   Drawer,
   Stack,
   Title,
+  Text,
+  useMantineColorScheme,
+  ActionIcon,
 } from '@mantine/core';
 import { useDisclosure, useHeadroom } from '@mantine/hooks';
 import { APP_STORE_URL } from '@/lib/constants';
@@ -19,12 +23,14 @@ import { APP_STORE_URL } from '@/lib/constants';
 export function Navbar() {
   const [opened, { toggle, close }] = useDisclosure(false);
   const pinned = useHeadroom({ fixedAt: 120 });
+  const { colorScheme, setColorScheme } = useMantineColorScheme();
+  const isDark = colorScheme === 'dark';
 
   const navLinks = [
-    { label: 'Home', href: '#hero' },
-    { label: 'For Buyers', href: '#how-it-works' },
-    { label: 'For Sellers', href: '#sellers' },
-    { label: 'About', href: '#about' },
+    { label: 'Home', href: '/' },
+    { label: 'For Buyers', href: '/buyers' },
+    { label: 'For Sellers', href: '/sellers' },
+    { label: 'About', href: '/about' },
   ];
 
   return (
@@ -37,9 +43,9 @@ export function Navbar() {
           left: 0,
           right: 0,
           zIndex: 1000,
-          backgroundColor: 'rgba(13, 13, 13, 0.85)',
+          backgroundColor: 'rgba(43, 43, 43, 0.85)',
           backdropFilter: 'blur(12px)',
-          borderBottom: '1px solid #222',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
           transform: `translateY(${pinned ? 0 : -100}%)`,
           transition: 'transform 0.3s ease-in-out',
         }}
@@ -47,12 +53,12 @@ export function Navbar() {
         <Container size="lg" h={72}>
           <Group justify="space-between" align="center" h="100%">
             {/* Left: Brand logo & Title */}
-            <Anchor href="#hero" underline="never" style={{ textDecoration: 'none' }}>
+            <Anchor component={Link} href="/" underline="never" style={{ textDecoration: 'none' }}>
               <Group gap="xs" align="center">
                 <Box style={{ width: 36, height: 36, position: 'relative', borderRadius: 8, overflow: 'hidden' }}>
                   <Image
                     src="/logo.jpg"
-                    alt="Africlay Logo"
+                    alt="AfriClay Market Logo"
                     fill
                     sizes="36px"
                     style={{ objectFit: 'contain' }}
@@ -61,13 +67,13 @@ export function Navbar() {
                 </Box>
                 <Title
                   order={3}
-                  c="#E87722"
+                  c="#C65D3A"
                   style={{
                     fontFamily: 'var(--font-display), Space Grotesk, sans-serif',
                     letterSpacing: '-0.02em',
                   }}
                 >
-                  AFRICLAY
+                  AFRICLAY MARKET
                 </Title>
               </Group>
             </Anchor>
@@ -76,6 +82,7 @@ export function Navbar() {
             <Group gap="xl" visibleFrom="md">
               {navLinks.map((link) => (
                 <Anchor
+                  component={Link}
                   key={link.label}
                   href={link.href}
                   c="white"
@@ -94,8 +101,31 @@ export function Navbar() {
               ))}
             </Group>
 
-            {/* Right: Desktop CTA Button */}
-            <Group visibleFrom="md">
+            {/* Right: Desktop CTA Button & Theme toggle */}
+            <Group visibleFrom="md" gap="md">
+              <ActionIcon
+                variant="subtle"
+                color={isDark ? 'yellow' : 'gray'}
+                onClick={() => setColorScheme(isDark ? 'light' : 'dark')}
+                size="lg"
+                radius="xl"
+                aria-label="Toggle color scheme"
+                style={{
+                  border: '1px solid var(--border-color)',
+                  backgroundColor: 'rgba(255, 255, 255, 0.03)'
+                }}
+              >
+                {isDark ? (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                  </svg>
+                ) : (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                  </svg>
+                )}
+              </ActionIcon>
               <Button
                 component="a"
                 href={APP_STORE_URL}
@@ -130,13 +160,14 @@ export function Navbar() {
         padding="xl"
         hiddenFrom="md"
         styles={{
-          content: { backgroundColor: '#0D0D0D', color: 'white' },
-          header: { backgroundColor: '#0D0D0D', borderBottom: '1px solid #222' },
+          content: { backgroundColor: '#2B2B2B', color: 'white' },
+          header: { backgroundColor: '#2B2B2B', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' },
         }}
       >
         <Stack gap="xl" mt="xl">
           {navLinks.map((link) => (
             <Anchor
+              component={Link}
               key={link.label}
               href={link.href}
               onClick={close}
@@ -152,6 +183,32 @@ export function Navbar() {
               {link.label}
             </Anchor>
           ))}
+          <Group justify="space-between" align="center" mt="md" w="100%">
+            <Text size="sm" fw={600} c="white">Theme Mode</Text>
+            <ActionIcon
+              variant="subtle"
+              color={isDark ? 'yellow' : 'gray'}
+              onClick={() => setColorScheme(isDark ? 'light' : 'dark')}
+              size="lg"
+              radius="xl"
+              aria-label="Toggle color scheme"
+              style={{
+                border: '1px solid var(--border-color)',
+                backgroundColor: 'rgba(255, 255, 255, 0.03)'
+              }}
+            >
+              {isDark ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                </svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+              )}
+            </ActionIcon>
+          </Group>
           <Button
             component="a"
             href={APP_STORE_URL}
@@ -160,7 +217,7 @@ export function Navbar() {
             variant="filled"
             color="africlayClay"
             size="md"
-            mt="md"
+            mt="xs"
             fullWidth
           >
             Download the App

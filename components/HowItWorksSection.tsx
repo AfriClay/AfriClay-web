@@ -35,7 +35,7 @@ const sellerSteps = [
   {
     num: '1',
     title: 'Create Your Storefront',
-    desc: 'Register your business on Africlay and complete identity verification in simple guided steps.',
+    desc: 'Register your business on AfriClay Market and complete identity verification in simple guided steps.',
   },
   {
     num: '2',
@@ -49,17 +49,17 @@ const sellerSteps = [
   },
 ];
 
-export function HowItWorksSection() {
+export function HowItWorksSection({ defaultTab = 'buyers' }: { defaultTab?: 'buyers' | 'sellers' }) {
   const { ref, style } = useFadeIn(0.15);
 
   return (
-    <Box id="how-it-works" component="section" bg="#F5F5F0" py={80}>
+    <Box id="how-it-works" component="section" bg="var(--bg-section-alt)" py={80}>
       <Container size="lg">
         <Box ref={ref} style={style}>
           <Title
             order={2}
             ta="center"
-            c="#1A1A1A"
+            c="var(--text-primary)"
             style={{
               fontFamily: 'var(--font-display), Space Grotesk, sans-serif',
               fontSize: 'clamp(2rem, 3.5vw, 3rem)',
@@ -68,9 +68,9 @@ export function HowItWorksSection() {
             Simple to Use. Wherever You Are in Africa.
           </Title>
 
-          <Tabs defaultValue="buyers" variant="outline" color="africlayClay" mt="xl">
+          <Tabs defaultValue={defaultTab} variant="outline" color="africlayClay" mt="xl">
             <Center mb="xl">
-              <Tabs.List style={{ backgroundColor: 'white', padding: 4, borderRadius: 30, border: '1px solid #ddd' }}>
+              <Tabs.List style={{ backgroundColor: 'var(--bg-card)', padding: 4, borderRadius: 30, border: '1px solid var(--border-color)' }}>
                 <Tabs.Tab value="buyers" style={{ fontWeight: 700, borderRadius: 24, padding: '10px 24px' }}>
                   For Buyers
                 </Tabs.Tab>
@@ -90,10 +90,10 @@ export function HowItWorksSection() {
                         {step.num}
                       </Text>
                     </ThemeIcon>
-                    <Text fw={700} size="lg" c="#1A1A1A">
+                    <Text fw={700} size="lg" c="var(--text-primary)">
                       {step.title}
                     </Text>
-                    <Text c="#555555" size="sm" style={{ lineHeight: 1.6 }}>
+                    <Text c="var(--text-secondary)" size="sm" style={{ lineHeight: 1.6 }}>
                       {step.desc}
                     </Text>
                   </Stack>
@@ -111,10 +111,10 @@ export function HowItWorksSection() {
                         {step.num}
                       </Text>
                     </ThemeIcon>
-                    <Text fw={700} size="lg" c="#1A1A1A">
+                    <Text fw={700} size="lg" c="var(--text-primary)">
                       {step.title}
                     </Text>
-                    <Text c="#555555" size="sm" style={{ lineHeight: 1.6 }}>
+                    <Text c="var(--text-secondary)" size="sm" style={{ lineHeight: 1.6 }}>
                       {step.desc}
                     </Text>
                   </Stack>

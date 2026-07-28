@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import {
   Box,
   Container,
@@ -9,22 +10,21 @@ import {
   Title,
   Anchor,
   SimpleGrid,
-  Center,
 } from '@mantine/core';
 import { useFadeIn } from '@/hooks/useFadeIn';
 
 const photos = [
-  { label: 'African Handwoven Textiles & Fashion', emoji: '👗' },
-  { label: 'Fresh Field Produce & Spices', emoji: '🌱' },
-  { label: 'Handcrafted Sculptures & Pottery', emoji: '🎨' },
-  { label: 'Organic Shea Butter & Skincare', emoji: '🌿' },
+  { label: 'African Handwoven Textiles & Fashion', image: '/assets/fashion_category.png' },
+  { label: 'Fresh Field Produce & Spices', image: '/assets/agriculture_category.png' },
+  { label: 'Handcrafted Sculptures & Pottery', image: '/assets/crafts_category.png' },
+  { label: 'Organic Shea Butter & Skincare', image: '/assets/beauty_category.png' },
 ];
 
 export function AboutSection() {
   const { ref, style } = useFadeIn(0.15);
 
   return (
-    <Box id="about" component="section" bg="#F5F5F0" py={80}>
+    <Box id="about" component="section" bg="var(--bg-section-alt)" py={80}>
       <Container size="lg">
         <Box ref={ref} style={style}>
           <Grid align="center" gap={{ base: 'xl', md: 50 }}>
@@ -33,7 +33,7 @@ export function AboutSection() {
               <Stack gap="md">
                 <Text
                   style={{ textTransform: 'uppercase', letterSpacing: '0.1em' }}
-                  c="#E87722"
+                  c="#C65D3A"
                   size="xs"
                   fw={700}
                 >
@@ -42,7 +42,7 @@ export function AboutSection() {
 
                 <Title
                   order={2}
-                  c="#1A1A1A"
+                  c="var(--text-primary)"
                   style={{
                     fontFamily: 'var(--font-display), Space Grotesk, sans-serif',
                     fontSize: 'clamp(2rem, 3.5vw, 3rem)',
@@ -52,20 +52,20 @@ export function AboutSection() {
                   Africa Makes the Best Things in the World. We Make Sure the World Knows It.
                 </Title>
 
-                <Text c="#333333" size="md" style={{ lineHeight: 1.7 }}>
-                  Africlay was built on a single conviction: Africa produces incredible, world-class products —
+                <Text c="var(--text-secondary)" size="md" style={{ lineHeight: 1.7 }}>
+                  AfriClay Market was built on a single conviction: Africa produces incredible, world-class products —
                   from rich agricultural produce and handcrafted home decor to contemporary fashion and natural skincare.
                   Yet for decades, cross-border commerce across the continent remained fragmented and complex.
                 </Text>
 
-                <Text c="#333333" size="md" style={{ lineHeight: 1.7 }}>
+                <Text c="var(--text-secondary)" size="md" style={{ lineHeight: 1.7 }}>
                   We are bridging that gap. By empowering local producers with identity verification, integrated mobile wallet
-                  payouts, and seamless cross-border fulfillment, Africlay connects thousands of verified merchants directly
+                  payouts, and seamless cross-border fulfillment, AfriClay Market connects thousands of verified merchants directly
                   with customers across Africa and the global diaspora.
                 </Text>
 
                 <Box pt="xs">
-                  <Anchor href="#how-it-works" c="#E87722" fw={600} style={{ textDecoration: 'none' }}>
+                  <Anchor href="#how-it-works" c="#C65D3A" fw={600} style={{ textDecoration: 'none' }}>
                     Learn our story →
                   </Anchor>
                 </Box>
@@ -78,26 +78,37 @@ export function AboutSection() {
                 {photos.map((photo, index) => (
                   <Box
                     key={index}
-                    bg="#CCCCCC"
+                    bg="var(--bg-card)"
                     style={{
                       borderRadius: 16,
                       aspectRatio: '1',
                       position: 'relative',
                       overflow: 'hidden',
-                      border: '1px solid rgba(0,0,0,0.08)',
+                      border: '1px solid var(--border-color)',
                       boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
                     }}
                   >
-                    {/* Visual representation of African product category photos */}
-                    <Center h="100%" p="md" bg="#EAEAE5">
-                      <Stack gap="xs" align="center" ta="center">
-                        <Text size="xl" style={{ fontSize: '2.5rem' }}>{photo.emoji}</Text>
-                        <Text size="xs" fw={700} c="#333">
-                          {photo.label}
-                        </Text>
-                      </Stack>
-                    </Center>
-                    {/* Product photo: {photo.label} */}
+                    <Image
+                      src={photo.image}
+                      alt={photo.label}
+                      fill
+                      sizes="(max-width: 768px) 50vw, 25vw"
+                      style={{ objectFit: 'cover' }}
+                    />
+                    <Box
+                      style={{
+                        position: 'absolute',
+                        bottom: 0,
+                        left: 0,
+                        right: 0,
+                        background: 'linear-gradient(transparent, rgba(0,0,0,0.85))',
+                        padding: '24px 12px 12px 12px',
+                      }}
+                    >
+                      <Text size="xs" fw={700} c="white" ta="center">
+                        {photo.label}
+                      </Text>
+                    </Box>
                   </Box>
                 ))}
               </SimpleGrid>

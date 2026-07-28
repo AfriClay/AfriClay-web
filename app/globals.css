@@ -4,13 +4,32 @@ html {
   scroll-behavior: smooth;
 }
 
+:root {
+  --bg-page: #F7F3E9;
+  --bg-card: #FFFFFF;
+  --bg-section-alt: #EBE7DD;
+  --text-primary: #2B2B2B;
+  --text-secondary: #4A4A4A;
+  --border-color: rgba(43, 43, 43, 0.08);
+}
+
+[data-mantine-color-scheme="dark"] {
+  --bg-page: #2B2B2B;
+  --bg-card: #353535;
+  --bg-section-alt: #1E1E1E;
+  --text-primary: #F7F3E9;
+  --text-secondary: #CCCCCC;
+  --border-color: rgba(255, 255, 255, 0.08);
+}
+
 body {
   margin: 0;
   padding: 0;
-  background-color: #0D0D0D;
-  color: #CCCCCC;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
   font-family: var(--font-body), Inter, sans-serif;
   overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 * {

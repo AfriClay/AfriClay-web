@@ -21,9 +21,10 @@ Built with modern web technologies and design principles:
 
 The application uses custom theme colors defined in [`lib/theme.ts`](lib/theme.ts):
 
-- **Africlay Clay (`#E87722`)**: Primary warm terracotta accent palette representing African soil and craftsmanship.
-- **Africlay Forest (`#2D7A2D`)**: Vibrant natural green representing African agriculture and growth.
-- **Dark Mode Background (`#0D0D0D` / `#1A1A1A`)**: Sleek dark aesthetic with glassmorphic cards and subtle borders.
+- **Africlay Terracotta (`#C65D3A`)**: Primary warm terracotta accent palette representing African soil and craftsmanship.
+- **Africlay Forest Green (`#1F6F43`)**: Vibrant natural green representing African agriculture, wealth, and growth.
+- **Africlay Gold (`#D4A017`)**: Elegant gold accent representing ratings, verified sellers, and quality.
+- **Charcoal Black & Off-white (`#2B2B2B` / `#F7F3E9`)**: Sleek modern brand palette with charcoal dark theme elements and off-white/cream light sections.
 
 ---
 

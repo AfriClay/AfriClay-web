@@ -15,7 +15,7 @@ import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/constants';
 
 function QRCodeSVG() {
   return (
-    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#0D0D0D" strokeWidth="2">
+    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" strokeWidth="2">
       <rect x="3" y="3" width="7" height="7" />
       <rect x="14" y="3" width="7" height="7" />
       <rect x="3" y="14" width="7" height="7" />
@@ -34,7 +34,7 @@ export function DownloadSection() {
     <Box
       id="download"
       component="section"
-      style={{ background: 'linear-gradient(135deg, #E87722, #2D7A2D)' }}
+      style={{ background: 'linear-gradient(135deg, #C65D3A, #1F6F43)' }}
       py={100}
     >
       <Container size="lg">
@@ -63,7 +63,7 @@ export function DownloadSection() {
             </Title>
 
             <Text c="rgba(255,255,255,0.9)" ta="center" size="lg" style={{ lineHeight: 1.6 }}>
-              Download Africlay and start browsing thousands of authentic African products today. Free to download.
+              Download AfriClay Market and start browsing thousands of authentic African products today. Free to download.
               Free to join.
             </Text>
 

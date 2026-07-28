@@ -49,7 +49,7 @@ const trustTiles = [
 
 export function TrustBar() {
   return (
-    <Box component="section" bg="#1A1A1A" py="xl" style={{ borderTop: '1px solid #222', borderBottom: '1px solid #222' }}>
+    <Box component="section" bg="var(--bg-card)" py="xl" style={{ borderTop: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
       <Container size="lg">
         <SimpleGrid cols={{ base: 2, md: 4 }} spacing="lg">
           {trustTiles.map((tile) => (
@@ -58,10 +58,10 @@ export function TrustBar() {
                 {tile.icon}
               </ThemeIcon>
               <Stack gap={2}>
-                <Text fw={700} c="white" size="sm">
+                <Text fw={700} c="var(--text-primary)" size="sm">
                   {tile.label}
                 </Text>
-                <Text c="#CCCCCC" size="xs">
+                <Text c="var(--text-secondary)" size="xs">
                   {tile.descriptor}
                 </Text>
               </Stack>
